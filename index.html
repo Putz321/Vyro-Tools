@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <script>(function(s){s.dataset.zone='12414014',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Vyro Free — Simplify Create Qr Code.</title>
+  <title>Vyro Tools — Creat QR Free And Simpel .</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -1477,7 +1476,7 @@
             </svg>
           </div>
           <div>
-            <div class="brand-title">Vyri QR TOOLS</div>
+            <div class="brand-title">VYRO QR TOOLS</div>
             <div class="brand-tagline">Create. Scan. Decode. Simplify.</div>
           </div>
         </div>
@@ -1560,7 +1559,7 @@
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/></svg>
                 <span>Halo, Pengguna!</span>
               </div>
-              <h2 class="hero-title">Selamat Datang di Vyro QR TOOLS</h2>
+              <h2 class="hero-title">Selamat Datang di Vyro QR Tools</h2>
               <p class="hero-desc">Ubah teks, tautan, WiFi, vCard, hingga pembayaran kripto menjadi QR Code presisi tinggi, atau dekode QR secara instan. <strong>Create. Scan. Decode. Simplify.</strong></p>
               <div class="hero-cta-group">
                 <button class="btn btn-dark" data-goto="generator">
@@ -2112,6 +2111,29 @@
     (() => {
       'use strict';
 
+      /* --- 0. KONFIGURASI IKLAN MONETAG (KHUSUS KLIK DOWNLOAD & SALIN) --- */
+      // Gunakan Monetag Direct Link (Smartlink), BUKAN script OnClick/Popunder global,
+      // agar iklan HANYA muncul saat tombol Download atau Salin diklik.
+      const MONETAG_CONFIG = {
+        enabled: true, // Ubah menjadi true setelah mengisi directLink di bawah
+        directLink: 'https://uplcm.com/4/12429464', // Tempel URL Direct Link Monetag Anda di sini, misal: 'https://...'
+        cooldownMs: 15000 // Jeda minimal antar iklan (15 detik) agar UX tetap nyaman
+      };
+
+      let lastAdTimestamp = 0;
+
+      function triggerMonetagAd() {
+        if (!MONETAG_CONFIG.enabled || !MONETAG_CONFIG.directLink) return;
+        const now = Date.now();
+        if (now - lastAdTimestamp < MONETAG_CONFIG.cooldownMs) return;
+        lastAdTimestamp = now;
+        try {
+          window.open(MONETAG_CONFIG.directLink, '_blank', 'noopener,noreferrer');
+        } catch (e) {
+          /* ignore popup blocker */
+        }
+      }
+
       /* --- 1. STORAGE KEYS & STATE --- */
       const STORAGE_HISTORY_KEY = 'vyro_qr_history_v1';
       const STORAGE_SETTINGS_KEY = 'vyro_qr_settings_v1';
@@ -2151,7 +2173,7 @@
         genType: 'url',
         genLogoDataUrl: '',
         genFormValues: {
-          url: 'https://vyro.tools',
+          url: 'https://vyrotools.web.id',
           text: 'Halo dari VYRO QR TOOLS!'
         },
         cameraStream: null,
@@ -2971,6 +2993,7 @@
             }
             const ext = btn.dataset.download;
             if (!qrInstance) return;
+            triggerMonetagAd();
             await qrInstance.download({ name: `vyro-qr-${state.genType}-${Date.now()}`, extension: ext });
             playBeep('success');
             showModal({
@@ -2984,6 +3007,7 @@
         // Copy QR Image
         document.getElementById('copyQrImgBtn').addEventListener('click', async () => {
           if (!qrInstance) return;
+          triggerMonetagAd();
           try {
             const blob = await qrInstance.getRawData('png');
             if (navigator.clipboard && window.ClipboardItem) {
@@ -3509,6 +3533,7 @@
               dotsOptions: { color: item.style?.fg || '#09251D', type: item.style?.dotType || 'rounded' },
               backgroundOptions: { color: item.style?.bg || '#FFFFFF' }
             });
+            triggerMonetagAd();
             await dlQr.download({ name: `vyro-history-${item.qrType}`, extension: 'png' });
             showToast('QR riwayat berhasil diunduh');
           });
@@ -3629,6 +3654,7 @@
       }
 
       function copyText(text) {
+        triggerMonetagAd();
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(() => {
             playBeep('success');
@@ -3657,6 +3683,7 @@
       }
 
       function downloadTextFile(content, filename) {
+        triggerMonetagAd();
         const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
