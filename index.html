@@ -1454,7 +1454,41 @@
     .website-profile-name { font-weight:800; font-size:1.05rem; line-height:1.25; }
     .website-profile-tagline { color:var(--text-muted); font-size:.82rem; margin-top:4px; }
     @media (max-width:480px) { .website-profile-logo { width:64px; height:64px; flex-basis:64px; } }
-  </style>
+  
+    /* --- Saweria support progress --- */
+    .vyro-support-card {
+      position: relative; overflow: hidden; margin: 0 0 22px; padding: 22px;
+      border: 1.5px solid var(--border-color); border-radius: var(--radius-card);
+      background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-soft) 100%);
+      box-shadow: var(--shadow-card);
+    }
+    .vyro-support-card::after {
+      content: ""; position: absolute; width: 190px; height: 190px; right: -85px; top: -105px;
+      border-radius: 50%; background: var(--primary); opacity: .10; pointer-events: none;
+    }
+    .vyro-support-top { display:flex; align-items:center; gap:14px; position:relative; z-index:1; }
+    .vyro-support-icon {
+      width:48px; height:48px; flex:0 0 48px; display:grid; place-items:center;
+      border-radius:15px; color:var(--text-on-primary); background:var(--primary);
+    }
+    .vyro-support-icon svg { width:25px; height:25px; }
+    .vyro-support-eyebrow { display:block; font-size:.67rem; letter-spacing:.14em; font-weight:800; color:var(--text-muted); margin-bottom:4px; }
+    .vyro-support-heading h3 { margin:0; font-size:1.08rem; font-weight:800; color:var(--text-main); }
+    .vyro-support-heading p { margin:5px 0 0; color:var(--text-muted); font-size:.82rem; line-height:1.55; }
+    .vyro-target-row,.vyro-progress-meta { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .vyro-target-row { margin-top:20px; font-size:.82rem; color:var(--text-muted); }
+    .vyro-target-row strong { color:var(--text-main); font-size:.9rem; }
+    .vyro-progress-track { height:11px; margin-top:10px; border-radius:99px; overflow:hidden; background:var(--bg-surface-muted); border:1px solid var(--border-color); }
+    .vyro-progress-track span { display:block; width:0%; height:100%; border-radius:inherit; background:var(--primary); transition:width .7s cubic-bezier(.2,.8,.2,1); }
+    .vyro-progress-meta { margin-top:8px; font-size:.76rem; color:var(--text-muted); }
+    .vyro-progress-meta strong { color:var(--primary); font-size:1rem; font-weight:900; }
+    .vyro-saweria-btn { display:flex; width:100%; justify-content:center; align-items:center; gap:9px; margin-top:17px; padding:13px 16px; border:1.5px solid var(--border-color); border-radius:13px; background:var(--primary); color:var(--text-on-primary); font-weight:800; text-decoration:none; box-shadow:var(--shadow-btn); transition:transform .2s,box-shadow .2s; }
+    .vyro-saweria-btn:hover { transform:translate(-2px,-2px); box-shadow:var(--shadow-hover); }
+    .vyro-saweria-btn svg { width:19px; height:19px; flex:0 0 auto; }
+    .vyro-saweria-btn .vyro-saweria-arrow { width:16px; height:16px; }
+    .vyro-support-footnote { margin:12px 0 0; color:var(--text-muted); font-size:.72rem; text-align:center; }
+    @media(max-width:520px) { .vyro-support-card { padding:17px; } .vyro-support-heading h3 { font-size:1rem; } }
+</style>
 </head>
 <body>
 
@@ -1628,6 +1662,38 @@
               <div class="stat-label">Aktivitas Terbaru</div>
             </div>
           </div>
+
+          <!-- Dukungan Saweria & Target Komunitas -->
+          <section class="vyro-support-card reveal-item" aria-label="Dukungan Vyro QR Tools">
+            <div class="vyro-support-top">
+              <div class="vyro-support-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+                </svg>
+              </div>
+              <div class="vyro-support-heading">
+                <span class="vyro-support-eyebrow">SUPPORT VYRO</span>
+                <h3>Dukung Pengembangan Vyro</h3>
+                <p>Donasi sukarela untuk membantu pengembangan dan pemeliharaan Vyro QR Tools.</p>
+              </div>
+            </div>
+            <div class="vyro-progress-label">PROGRES DUKUNGAN</div>
+            <div class="vyro-progress-track" role="progressbar" aria-label="Progress target dukungan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="vyroSupportProgressBar">
+              <span id="vyroSupportProgressFill"></span>
+            </div>
+            <div class="vyro-progress-meta">
+              <strong id="vyroSupportPercent">Memuat...</strong>
+              <span id="vyroSupportStatus">Mengambil progres terbaru</span>
+            </div>
+            <a class="btn vyro-saweria-btn" href="https://saweria.co/vyrofreetools" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v18M17 7H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+              </svg>
+              <span>Dukung melalui Saweria</span>
+              <svg class="vyro-saweria-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+            <p class="vyro-support-footnote">Dukungan bersifat sukarela. Terima kasih telah membantu Vyro berkembang.</p>
+          </section>
 
           <!-- Layanan Utama -->
           <div class="section-header reveal-item">
@@ -3714,7 +3780,60 @@
 
       window.__vyroCopy = (encoded) => copyText(decodeURIComponent(encoded));
 
-      /* --- 17. BOOTSTRAP --- */
+
+      /* --- SAWERIA SUPPORT PROGRESS (Supabase RPC) --- */
+      const VYRO_SUPPORT_SUPABASE_URL = 'https://drhirmagrdbjjfqrjdeh.supabase.co';
+      const VYRO_SUPPORT_SUPABASE_KEY = 'sb_publishable_3ONDv9VYqALZaYHjcqq60w_fPRwFL2Z';
+
+      function extractSupportPercent(payload) {
+        let value = payload;
+        if (Array.isArray(value)) value = value[0];
+        if (value && typeof value === 'object') {
+          const keys = ['percentage', 'percent', 'progress_percent', 'progress', 'progress_percentage'];
+          for (const key of keys) {
+            if (value[key] !== undefined && value[key] !== null) { value = value[key]; break; }
+          }
+        }
+        const n = Number(value);
+        return Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : null;
+      }
+
+      async function refreshVyroSupportProgress() {
+        const percentEl = document.getElementById('vyroSupportPercent');
+        const statusEl = document.getElementById('vyroSupportStatus');
+        const fillEl = document.getElementById('vyroSupportProgressFill');
+        const barEl = document.getElementById('vyroSupportProgressBar');
+        if (!percentEl || !statusEl || !fillEl || !barEl) return;
+        try {
+          const response = await fetch(VYRO_SUPPORT_SUPABASE_URL + '/rest/v1/rpc/get_support_progress', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': VYRO_SUPPORT_SUPABASE_KEY,
+              'Authorization': 'Bearer ' + VYRO_SUPPORT_SUPABASE_KEY
+            },
+            body: '{}',
+            cache: 'no-store'
+          });
+          if (!response.ok) throw new Error('RPC ' + response.status);
+          const payload = await response.json();
+          const percent = extractSupportPercent(payload);
+          if (percent === null) throw new Error('Format respons get_support_progress belum dikenali');
+          const rounded = Math.round(percent * 10) / 10;
+          percentEl.textContent = rounded.toLocaleString('id-ID', { maximumFractionDigits: 1 }) + '%';
+          statusEl.textContent = percent >= 100 ? 'Target tercapai' : 'Progres target dukungan';
+          fillEl.style.width = percent + '%';
+          barEl.setAttribute('aria-valuenow', String(Math.round(percent)));
+        } catch (error) {
+          percentEl.textContent = '--%';
+          statusEl.textContent = 'Progres belum dapat dimuat';
+          fillEl.style.width = '0%';
+          barEl.setAttribute('aria-valuenow', '0');
+          console.warn('[Vyro Support] Gagal mengambil progres:', error);
+        }
+      }
+
+      /* --- 18. BOOTSTRAP --- */
       function init() {
         applyThemeAndAnim();
         updateGreeting();
@@ -3726,6 +3845,8 @@
         initHistoryControls();
         initSettingsControls();
         updateDashboardUI();
+        refreshVyroSupportProgress();
+        window.setInterval(refreshVyroSupportProgress, 60000);
         triggerScrollReveal();
         window.addEventListener('load', updateLiveQr);
         if (document.readyState === 'complete') updateLiveQr();
